@@ -1,6 +1,6 @@
 //Arrow function    
 
-const function1 = (argument1) =>  "Hello, " + argument1;
+const function1 = (argument1) =>  "Hello, " + argument1;  //this is function definition using arrow function
 
 sMessage = function1("World");
 console.log(sMessage);

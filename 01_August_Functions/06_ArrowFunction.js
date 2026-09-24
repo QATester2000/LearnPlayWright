@@ -13,3 +13,5 @@ console.log(doublescore(5)); // Output: 25
 
 
 // arrow syntaxx will always be used with const and not with function keyword
+
+

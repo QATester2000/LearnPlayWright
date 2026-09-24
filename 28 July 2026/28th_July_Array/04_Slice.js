@@ -1,7 +1,7 @@
 let fruit = ["Banana", "Mango", "Pom"];
 let slicedFruit = fruit.slice(1, 3); // slice the array from index 1 to index 3 (not including index 3)
 console.log(slicedFruit); // Output: ["Mango", "Pom"]   
-let slicedFruit2 = fruit.slice(0);   // slice the array from index 0 to index 2 (not including index 2)
+let slicedFruit2 = fruit.slice(0,1);   // slice the array from index 0 to index 2 (not including index 2)
 console.log(slicedFruit2); // Output: ["Pom"]
     
 

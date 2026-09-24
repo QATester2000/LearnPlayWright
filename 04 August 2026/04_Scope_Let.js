@@ -1,10 +1,10 @@
-var a = 10;
+let a = 10;
 
 function myFunction() {
-    var a = 20;
+    let a = 20;
     console.log(a);
     if (true) { 
-       var a = 30;
+       let a = 30;
        console.log(a); // Output: 30
     }
     console.log(a); // Output: 30
@@ -13,3 +13,6 @@ function myFunction() {
 
 myFunction();
 console.log(a); // Output: 10
+
+
+// let is blocked scope 

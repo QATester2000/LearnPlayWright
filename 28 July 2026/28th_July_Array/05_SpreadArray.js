@@ -5,3 +5,4 @@ let kfruit = ["Apple", "Grapes", "Orange"];
 let myfruits = [...fruit,...kfruit]; // spread operator to combine two arrays
 // ... means all the elements of the array. We are combining the elements of fruit and kfruit into a new array myfruits. 
 
+console.log(myfruits); // Output: ["Banana", "Mango", "Pom", "Apple", "Grapes", "Orange"]
