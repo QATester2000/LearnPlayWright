@@ -5,7 +5,7 @@ const myscore = (score) => {
     
 }
 
-console.log(myscore(40));
+consolelog(myscore(40));
 
 
 const yourscore = (marks) => {

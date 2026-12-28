@@ -12,3 +12,4 @@ async function runTest() {
 
 //for any Promise, it will be aleways resolved., rejected or in progreees
 // to execute these promises in sequence, we will use await.
+

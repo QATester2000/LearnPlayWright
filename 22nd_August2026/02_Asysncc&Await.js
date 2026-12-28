@@ -16,3 +16,5 @@ async function getresults1() {
 getresults1().then(function(variable) {
     console.log(variable);
 });
+
+//Async function ahs a responsibility that they will have certain promise 

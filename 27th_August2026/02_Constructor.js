@@ -5,7 +5,7 @@ class Car {
     }
 }
 
-let mycar = new Car("TATA Tigor");
+let mycar = new Car("TATA Tigor");  
 let mycar1 = new Car("TATA Nexon");
 console.log(mycar.name);
 console.log(mycar1.name);

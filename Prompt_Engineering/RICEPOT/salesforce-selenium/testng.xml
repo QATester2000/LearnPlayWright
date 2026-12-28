@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="SalesforceLoginSuite" parallel="false">
+    <listeners>
+        <listener class-name="com.qa.salesforce.listeners.TestListener"/>
+    </listeners>
+    <test name="ValidLoginTests" preserve-order="true">
+        <classes>
+            <class name="com.qa.salesforce.tests.ValidLoginTest"/>
+        </classes>
+    </test>
+    <test name="InvalidLoginTests" preserve-order="true">
+        <classes>
+            <class name="com.qa.salesforce.tests.InvalidLoginTest"/>
+        </classes>
+    </test>
+</suite>
