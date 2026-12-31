@@ -1,0 +1,124 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Normalized Jira Issue",
+  "type": "object",
+  "required": ["schema_version", "fetched_at", "source", "issue"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "const": "1.0.0" },
+    "fetched_at": { "type": "string", "minLength": 1 },
+    "source": {
+      "type": "object",
+      "required": ["platform", "base_url", "api_version"],
+      "additionalProperties": false,
+      "properties": {
+        "platform": { "type": "string" },
+        "base_url": { "type": "string" },
+        "api_version": { "type": "string" }
+      }
+    },
+    "issue": {
+      "type": "object",
+      "required": [
+        "key", "id", "url", "summary", "issue_type", "status", "priority",
+        "description_md", "acceptance_criteria", "labels", "components",
+        "fix_versions", "affects_versions", "assignee", "reporter", "created",
+        "updated", "due_date", "parent", "subtasks", "linked_issues",
+        "attachments", "comments", "environment"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "key": { "type": "string", "pattern": "^[A-Z][A-Z0-9_]+-\\d+$" },
+        "id": { "type": "string" },
+        "url": { "type": "string" },
+        "summary": { "type": "string" },
+        "issue_type": { "type": "string" },
+        "status": { "type": "string" },
+        "priority": { "type": ["string", "null"] },
+        "description_md": { "type": "string" },
+        "acceptance_criteria": { "type": "array", "items": { "type": "string" } },
+        "labels": { "type": "array", "items": { "type": "string" } },
+        "components": { "type": "array", "items": { "type": "string" } },
+        "fix_versions": { "type": "array", "items": { "type": "string" } },
+        "affects_versions": { "type": "array", "items": { "type": "string" } },
+        "assignee": {
+          "type": ["object", "null"],
+          "required": ["name", "email"],
+          "additionalProperties": false,
+          "properties": {
+            "name": { "type": "string" },
+            "email": { "type": "string" }
+          }
+        },
+        "reporter": {
+          "type": ["object", "null"],
+          "required": ["name", "email"],
+          "additionalProperties": false,
+          "properties": {
+            "name": { "type": "string" },
+            "email": { "type": "string" }
+          }
+        },
+        "created": { "type": "string" },
+        "updated": { "type": "string" },
+        "due_date": { "type": ["string", "null"] },
+        "parent": { "type": ["string", "null"] },
+        "subtasks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["key", "summary", "status"],
+            "additionalProperties": false,
+            "properties": {
+              "key": { "type": "string" },
+              "summary": { "type": "string" },
+              "status": { "type": "string" }
+            }
+          }
+        },
+        "linked_issues": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["key", "relation", "summary", "status"],
+            "additionalProperties": false,
+            "properties": {
+              "key": { "type": "string" },
+              "relation": { "type": "string" },
+              "summary": { "type": "string" },
+              "status": { "type": "string" }
+            }
+          }
+        },
+        "attachments": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["filename", "mime_type", "size_bytes", "url"],
+            "additionalProperties": false,
+            "properties": {
+              "filename": { "type": "string" },
+              "mime_type": { "type": "string" },
+              "size_bytes": { "type": "integer" },
+              "url": { "type": "string" }
+            }
+          }
+        },
+        "comments": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["author", "body_md", "created"],
+            "additionalProperties": false,
+            "properties": {
+              "author": { "type": "string" },
+              "body_md": { "type": "string" },
+              "created": { "type": "string" }
+            }
+          }
+        },
+        "environment": { "type": "string" }
+      }
+    }
+  }
+}

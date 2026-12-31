@@ -1,0 +1,124 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Test Plan",
+  "type": "object",
+  "required": [
+    "schema_version", "generated_at", "source_issue", "objective", "scope",
+    "test_areas", "test_cases", "risks", "schedule", "template",
+    "assumptions", "open_questions"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "const": "1.0.0" },
+    "generated_at": { "type": "string", "minLength": 1 },
+    "source_issue": {
+      "type": "object",
+      "required": ["key", "summary", "issue_type", "url"],
+      "additionalProperties": false,
+      "properties": {
+        "key": { "type": "string" },
+        "summary": { "type": "string" },
+        "issue_type": { "type": "string" },
+        "url": { "type": "string" }
+      }
+    },
+    "objective": { "type": "string" },
+    "scope": {
+      "type": "object",
+      "required": ["in_scope", "out_of_scope"],
+      "additionalProperties": false,
+      "properties": {
+        "in_scope": { "type": "array", "items": { "type": "string" } },
+        "out_of_scope": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "test_areas": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "description", "priority", "source"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^TA-\\d{2,}$" },
+          "title": { "type": "string" },
+          "description": { "type": "string" },
+          "priority": { "enum": ["P0", "P1", "P2"] },
+          "source": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "test_cases": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id", "area_id", "title", "type", "priority",
+          "preconditions", "steps", "expected_result", "source"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^TC-\\d{2,}$" },
+          "area_id": { "type": "string" },
+          "title": { "type": "string" },
+          "type": {
+            "enum": ["functional", "negative", "edge", "regression", "security", "usability"]
+          },
+          "priority": { "enum": ["P0", "P1", "P2"] },
+          "preconditions": { "type": "array", "items": { "type": "string" } },
+          "steps": { "type": "array", "items": { "type": "string" } },
+          "expected_result": { "type": "string" },
+          "source": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "risks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "description", "likelihood", "impact", "mitigation", "source"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^R-\\d{2,}$" },
+          "description": { "type": "string" },
+          "likelihood": { "enum": ["low", "medium", "high"] },
+          "impact": { "enum": ["low", "medium", "high"] },
+          "mitigation": { "type": "string" },
+          "source": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "schedule": {
+      "type": "object",
+      "required": ["start_date", "end_date", "milestones"],
+      "additionalProperties": false,
+      "properties": {
+        "start_date": { "type": ["string", "null"] },
+        "end_date": { "type": ["string", "null"] },
+        "milestones": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "date", "owner"],
+            "additionalProperties": false,
+            "properties": {
+              "name": { "type": "string" },
+              "date": { "type": ["string", "null"] },
+              "owner": { "type": ["string", "null"] }
+            }
+          }
+        }
+      }
+    },
+    "template": {
+      "type": "object",
+      "required": ["name", "sections"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string" },
+        "sections": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "assumptions": { "type": "array", "items": { "type": "string" } },
+    "open_questions": { "type": "array", "items": { "type": "string" } }
+  }
+}
